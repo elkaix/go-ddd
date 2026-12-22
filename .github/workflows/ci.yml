@@ -54,16 +54,21 @@ jobs:
                   if not destination.exists():
                       missing.append(f"{document.relative_to(root)} -> {target}")
           assert not missing, "Broken bundled links:\n" + "\n".join(missing)
+          adapter = (root / "agents" / "openai.yaml").read_text()
+          listed = re.search(r"^  products:\n((?:  +- .+\n)+)", adapter, re.M)
+          products = set(re.findall(r"- (\S+)", listed.group(1))) if listed else set()
+          # Codex ignores the whole adapter when it finds any other product value.
+          assert products <= {"chatgpt", "codex", "atlas"}, f"Unsupported products: {products}"
           print(f"Entry point and {len(guides)} reference guides validated")
           PY
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.27.4' # Verified stable patch on 2026-11-21; see modern-go.md.
+          go-version: '1.27.5' # Verified stable patch on 2026-12-21; see modern-go.md.
           cache: false
       - name: Verify selected Go toolchain
         run: |
-          test "$(go env GOVERSION)" = 'go1.27.4'
+          test "$(go env GOVERSION)" = 'go1.27.5'
           go version
       - name: Check Go formatting
         working-directory: assets/order-example
@@ -81,4 +86,4 @@ jobs:
         run: go test -race -count=1 ./...
       - name: Check known Go vulnerabilities
         working-directory: assets/order-example
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...

@@ -193,7 +193,7 @@ func TestOrderTransitions(t *testing.T) {
 
 func TestOrderLineLimit(t *testing.T) {
 	o := newOrder(t)
-	for i := 0; i < order.MaxLines; i++ {
+	for i := range order.MaxLines {
 		if err := o.AddLine(line(t, fmt.Sprint(i), 1, 1, "USD")); err != nil {
 			t.Fatal(err)
 		}
