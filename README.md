@@ -30,7 +30,7 @@ Report confirmed defects with evidence and the smallest correction.
 | Resource | Contents |
 | --- | --- |
 | [Skill](SKILL.md) | Main workflow and completion criteria |
-| [Modern Go](references/modern-go.md) | Go 1.27.4 baseline, release checks, and current engineering practices |
+| [Modern Go](references/modern-go.md) | Go 1.27.5 baseline, release checks, and current engineering practices |
 | [Guides](references/) | Modeling, Go implementation, consistency, evolution, testing, commerce, and source mapping |
 | [Go example](assets/order-example/) | Original order aggregate, money values, and behavioral tests |
 | [Source map](references/source-map.md) | Upstream observations, corrections, and primary references |
